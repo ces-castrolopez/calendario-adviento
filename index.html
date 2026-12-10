@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu Calendario de Adviento</title>
+  <meta name="description" content="Un viaje secreto de 12 días diseñado para mimarte, sorprenderte y alegrar tus días.">
+  <meta name="theme-color" content="#a63233">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Pacifico&family=Poppins:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="nieve" aria-hidden="true"></div>
+
+  <header class="portada rojo">
+    <div class="logo" aria-label="PV">PV</div>
+    <p class="hohoho">¡Ho ho ho!</p>
+    <h1>Calendario<br>de Adviento</h1>
+    <p>12 días de magia pensados para ti</p>
+    <a class="boton" href="#hola">Abrir mi mensaje</a>
+  </header>
+
+  <main>
+    <section id="hola" class="crema">
+      <h2>Hola</h2>
+      <p>Estás a punto de empezar un viaje secreto de 12 días diseñado para mimarte, sorprenderte y alegrar tus días.</p>
+      <div class="separador" aria-hidden="true">🌿 🎀 🌿</div>
+      <p>Este calendario es una colección de detalles únicos y experiencias elegidas con el corazón para regalarte un momento mágico solo para ti antes de que termine el año.</p>
+      <p class="destacado">¡Disfruta de la magia de esperar!</p>
+    </section>
+
+    <section class="verde">
+      <h2>Tu calendario hoy</h2>
+      <p id="estado" aria-live="polite">Tu experiencia comienza el 13 de diciembre.</p>
+      <ol id="dias" class="dias"></ol>
+    </section>
+
+    <section class="verde guia">
+      <h2>Tu guía para descubrir la magia</h2>
+      <ul class="linea">
+        <li>
+          <span class="icono" aria-hidden="true">📅</span>
+          <p><strong>El día señalado:</strong> tu experiencia comienza oficialmente el 13 de diciembre. Ni un día antes, ni un día después.</p>
+        </li>
+        <li>
+          <span class="icono" aria-hidden="true">🔍</span>
+          <p><strong>El misterio de cada día:</strong> cada regalo está marcado con su número del 1 al 12, y para que no haya pérdida, debajo de cada regalito encontrarás la fecha exacta en la que debes abrirlo.</p>
+        </li>
+        <li>
+          <span class="icono" aria-hidden="true">✨</span>
+          <p>Además, recuerda que tienes un regalito extra para abrir el 25 de diciembre o cuando desees.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="crema">
+      <h2>Instrucciones para armar tu calendario</h2>
+      <p>Primero que todo, en nuestro paquete encontrarás:</p>
+      <ul class="paquete">
+        <li>El marco del calendario.</li>
+        <li>12 regalitos numerados del 1 al 12 y 1 regalía.</li>
+      </ul>
+      <div class="separador" aria-hidden="true">🎄🎄🎄🎄🎄</div>
+      <p>Una vez tengas todo listo, empecemos:</p>
+      <ol class="pasos">
+        <li>Tener un clavo o gancho en la pared.</li>
+        <li>Guindar el marco.</li>
+        <li>Guindar los regalitos en orden del 1 al 12 en los ganchitos que tiene el marco.</li>
+        <li>Guindar el regalito que tiene la estrella en el mismo clavo donde guindamos el marco.</li>
+      </ol>
+    </section>
+
+    <section class="rojo">
+      <h2>¡Gracias!</h2>
+      <p>Gracias por apoyar nuestro emprendimiento. Esperamos que disfrutes de cada detalle, todo fue pensado y diseñado con amor para ti.</p>
+      <img class="foto" src="img/calendario.jpg" width="150" height="170" alt="Calendario de Adviento con 12 bolsitas de regalo colgadas" loading="lazy">
+    </section>
+
+    <section class="verde">
+      <div class="marco">
+        <h2>Contactos</h2>
+        <a class="contacto" href="https://wa.me/50686045611" target="_blank" rel="noopener">
+          <strong>Valeria Rodríguez</strong><span>WhatsApp 8604 5611</span>
+        </a>
+        <a class="contacto" href="https://wa.me/50686049295" target="_blank" rel="noopener">
+          <strong>Priscila Castro</strong><span>WhatsApp 8604 9295</span>
+        </a>
+        <p>📍 Grecia, Alajuela</p>
+        <p class="destacado">¡Deja que cada pequeño detalle ilumine tus días y llene tu corazón de ilusión!</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="calendario.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

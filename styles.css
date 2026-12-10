@@ -1,0 +1,153 @@
+:root {
+  --rojo: #a63233;
+  --verde: #557238;
+  --crema: #f8f4ee;
+  --dorado: #eac065;
+  --tinta: #3c4f5e;
+  --titulo: "DM Serif Display", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Poppins, system-ui, sans-serif;
+  line-height: 1.6;
+  text-align: center;
+  background: var(--crema);
+  color: var(--tinta);
+}
+
+section, .portada { padding: 3.5rem max(1.5rem, calc((100% - 32rem) / 2)); }
+.rojo { background: var(--rojo); color: #fff; }
+.verde { background: var(--verde); color: #fff; }
+.crema { background: var(--crema); }
+
+h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.8rem, 13vw, 4.5rem); margin: .5rem 0 1rem; }
+h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+p + p { margin-top: 1rem; }
+h1, h2, p { text-wrap: balance; }
+
+.portada {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.logo {
+  width: 5rem; height: 5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  display: grid;
+  place-items: center;
+  font: 2rem var(--titulo);
+  margin-bottom: 1.5rem;
+}
+.hohoho { font-family: Pacifico, cursive; font-size: 1.7rem; color: var(--dorado); rotate: -6deg; }
+.boton {
+  margin-top: 2rem;
+  padding: .8rem 1.8rem;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: #3a2a05;
+  font-weight: 600;
+  text-decoration: none;
+}
+.separador { margin: 1.5rem 0; font-size: 1.4rem; }
+.destacado { font-weight: 600; font-style: italic; margin-top: 1.5rem; }
+
+/* Los 12 días */
+.dias {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .6rem;
+  margin-top: 1.5rem;
+}
+.dias li {
+  aspect-ratio: 1;
+  border-radius: .8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 2px dashed rgb(255 255 255 / .45);
+}
+.dias b { font: 1.6rem/1 var(--titulo); }
+.dias small { font-size: .7rem; }
+.dias .abierto { background: var(--crema); color: var(--tinta); border-style: solid; }
+.dias .hoy { background: var(--dorado); color: #3a2a05; border-style: solid; animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 50% { transform: scale(1.07); } }
+
+.guia { padding-top: 0; }
+
+.linea, .paquete, .pasos { list-style: none; text-align: left; }
+.linea li { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.icono {
+  flex: 0 0 3rem; height: 3rem;
+  border-radius: 50%;
+  background: var(--rojo);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.paquete li, .pasos li {
+  background: #ebe4da;
+  border-radius: 1rem;
+  padding: .8rem 1rem;
+  margin-top: .75rem;
+  font-weight: 600;
+}
+.paquete li::before { content: "🎁 "; }
+.pasos { counter-reset: paso; }
+.pasos li { counter-increment: paso; display: flex; align-items: center; gap: .9rem; }
+.pasos li::before {
+  content: counter(paso);
+  flex: 0 0 2.6rem; height: 2.6rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 1.4rem var(--titulo);
+}
+
+.foto {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  margin: 2rem auto 0;
+  border: 4px solid var(--crema);
+  border-radius: 1rem;
+}
+
+.marco { border: 3px solid var(--dorado); border-radius: 1.5rem; padding: 2rem 1.25rem; }
+.contacto {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  background: rgb(255 255 255 / .12);
+  border-radius: 1rem;
+  padding: .8rem;
+  margin-bottom: .75rem;
+}
+
+/* Nieve */
+.nieve { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.nieve span {
+  position: absolute;
+  top: -2rem;
+  color: #fff;
+  opacity: .7;
+  animation: caer linear infinite;
+}
+@keyframes caer { to { transform: translate(2rem, 110vh) rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nieve { display: none; }
+  .dias .hoy { animation: none; }
+}
