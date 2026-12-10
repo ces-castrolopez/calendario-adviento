@@ -150,7 +150,7 @@ h1, h2, p { text-wrap: balance; }
   position: absolute;
   top: -2rem;
   color: #fff;
-  opacity: .7;
+  opacity: .35;
   animation: caer linear infinite;
 }
 @keyframes caer { to { transform: translate(2rem, 110vh) rotate(360deg); } }
