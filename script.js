@@ -39,34 +39,86 @@ if (!sinAnimaciones && "IntersectionObserver" in window) {
   }
 }
 
-// El botón de la portada baja con aceleración y frenado graduales.
+// Cuánto tarda en acomodarse cada pantalla, en milisegundos. Más alto = más lento.
+const DURACION = 1200;
+
+let cuadro; // animación en curso
+let animando = false;
+let tocando = false;
+let bajando = true;
+let yAnterior = window.scrollY;
+let espera;
+
+function detener() {
+  cancelAnimationFrame(cuadro);
+  animando = false;
+}
+
+// Mueve la página con aceleración y frenado graduales.
+function deslizarA(destino) {
+  detener();
+  animando = true;
+  const inicio = window.scrollY;
+  let t0;
+  cuadro = requestAnimationFrame(function paso(t) {
+    t0 ??= t;
+    const p = Math.min((t - t0) / DURACION, 1);
+    const suave = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+    window.scrollTo({ top: inicio + (destino - inicio) * suave, behavior: "instant" });
+    if (p < 1) cuadro = requestAnimationFrame(paso);
+    else animando = false;
+  });
+}
+
+// Centra la pantalla siguiente según la dirección en la que iba la persona.
+function acomodar() {
+  if (tocando || animando) return;
+  const y = window.scrollY;
+  const alto = window.innerHeight;
+  const maximo = document.documentElement.scrollHeight - alto;
+  const bloques = [...document.querySelectorAll("header, section")];
+
+  // Dentro de un bloque más alto que la pantalla se puede leer libremente.
+  const leyendo = bloques.some((b) =>
+    b.offsetHeight > alto + 2 && y >= b.offsetTop && y + alto <= b.offsetTop + b.offsetHeight);
+  if (leyendo) return;
+
+  const puntos = bloques.map((b) =>
+    Math.min(Math.max(b.offsetTop + (b.offsetHeight - alto) / 2, 0), maximo));
+  const i = Math.max(puntos.findLastIndex((punto) => punto <= y + 2), 0);
+  const actual = puntos[i];
+  const siguiente = puntos[i + 1] ?? actual;
+  const avance = (y - actual) / (siguiente - actual || 1);
+  // Basta con avanzar un 10 % para pasar a la otra pantalla.
+  const destino = avance > (bajando ? 0.1 : 0.9) ? siguiente : actual;
+  if (Math.abs(destino - y) > 2) deslizarA(destino);
+}
+
+function programarAjuste() {
+  clearTimeout(espera);
+  espera = setTimeout(acomodar, 150);
+}
+
+if (!sinAnimaciones) {
+  window.addEventListener("scroll", () => {
+    if (!animando) {
+      if (window.scrollY !== yAnterior) bajando = window.scrollY > yAnterior;
+      programarAjuste();
+    }
+    yAnterior = window.scrollY;
+  }, { passive: true });
+
+  // Si la persona toca la pantalla o usa la rueda, deja de moverse solo.
+  window.addEventListener("touchstart", () => { tocando = true; detener(); }, { passive: true });
+  for (const tipo of ["touchend", "touchcancel"]) {
+    window.addEventListener(tipo, () => { tocando = false; programarAjuste(); }, { passive: true });
+  }
+  window.addEventListener("wheel", detener, { passive: true });
+}
+
+// El botón de la portada usa el mismo movimiento.
 document.querySelector(".boton").addEventListener("click", (evento) => {
   if (sinAnimaciones) return;
   evento.preventDefault();
-
-  const inicio = window.scrollY;
-  const distancia = document.getElementById("hola").getBoundingClientRect().top;
-  const duracion = 1200; // milisegundos
-  let t0;
-  let cancelado = false;
-  // El ajuste automático se pausa para que no interrumpa esta animación.
-  const raiz = document.documentElement;
-  raiz.style.scrollSnapType = "none";
-  // Si la persona toca la pantalla o usa la rueda, deja de moverse solo.
-  for (const tipo of ["touchstart", "wheel"]) {
-    window.addEventListener(tipo, () => {
-      cancelado = true;
-      raiz.style.scrollSnapType = "";
-    }, { once: true, passive: true });
-  }
-
-  requestAnimationFrame(function paso(t) {
-    if (cancelado) return;
-    t0 ??= t;
-    const p = Math.min((t - t0) / duracion, 1);
-    const suave = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
-    window.scrollTo({ top: inicio + distancia * suave, behavior: "instant" });
-    if (p < 1) requestAnimationFrame(paso);
-    else raiz.style.scrollSnapType = "";
-  });
+  deslizarA(document.getElementById("hola").offsetTop);
 });
