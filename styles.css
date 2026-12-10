@@ -10,6 +10,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* La letra y los espacios (en rem) se achican en pantallas bajas. */
 html { scroll-behavior: smooth; font-size: clamp(12px, 2.1svh, 16px); }
+/* Al soltar el scroll, la página se centra en la pantalla más cercana. */
+html { scroll-snap-type: y mandatory; }
+section, .portada { scroll-snap-align: center; }
 body {
   font-family: Poppins, system-ui, sans-serif;
   line-height: 1.6;

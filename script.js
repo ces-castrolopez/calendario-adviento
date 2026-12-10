@@ -49,9 +49,15 @@ document.querySelector(".boton").addEventListener("click", (evento) => {
   const duracion = 1200; // milisegundos
   let t0;
   let cancelado = false;
+  // El ajuste automático se pausa para que no interrumpa esta animación.
+  const raiz = document.documentElement;
+  raiz.style.scrollSnapType = "none";
   // Si la persona toca la pantalla o usa la rueda, deja de moverse solo.
   for (const tipo of ["touchstart", "wheel"]) {
-    window.addEventListener(tipo, () => (cancelado = true), { once: true, passive: true });
+    window.addEventListener(tipo, () => {
+      cancelado = true;
+      raiz.style.scrollSnapType = "";
+    }, { once: true, passive: true });
   }
 
   requestAnimationFrame(function paso(t) {
@@ -61,5 +67,6 @@ document.querySelector(".boton").addEventListener("click", (evento) => {
     const suave = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
     window.scrollTo({ top: inicio + distancia * suave, behavior: "instant" });
     if (p < 1) requestAnimationFrame(paso);
+    else raiz.style.scrollSnapType = "";
   });
 });
