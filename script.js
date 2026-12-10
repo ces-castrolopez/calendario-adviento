@@ -20,3 +20,46 @@ for (let i = 0; i < 20; i++) {
   copo.style.animationDelay = `${-Math.random() * 16}s`;
   nieve.append(copo);
 }
+
+const sinAnimaciones = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!sinAnimaciones && "IntersectionObserver" in window) {
+  // El contenido aparece suavemente al entrar en pantalla.
+  const observador = new IntersectionObserver((entradas) => {
+    for (const entrada of entradas) {
+      if (!entrada.isIntersecting) continue;
+      entrada.target.classList.add("visible");
+      observador.unobserve(entrada.target);
+    }
+  }, { threshold: 0.1 });
+
+  for (const elemento of document.querySelectorAll("main section > *")) {
+    elemento.classList.add("revelar");
+    observador.observe(elemento);
+  }
+}
+
+// El botón de la portada baja con aceleración y frenado graduales.
+document.querySelector(".boton").addEventListener("click", (evento) => {
+  if (sinAnimaciones) return;
+  evento.preventDefault();
+
+  const inicio = window.scrollY;
+  const distancia = document.getElementById("hola").getBoundingClientRect().top;
+  const duracion = 1200; // milisegundos
+  let t0;
+  let cancelado = false;
+  // Si la persona toca la pantalla o usa la rueda, deja de moverse solo.
+  for (const tipo of ["touchstart", "wheel"]) {
+    window.addEventListener(tipo, () => (cancelado = true), { once: true, passive: true });
+  }
+
+  requestAnimationFrame(function paso(t) {
+    if (cancelado) return;
+    t0 ??= t;
+    const p = Math.min((t - t0) / duracion, 1);
+    const suave = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+    window.scrollTo({ top: inicio + distancia * suave, behavior: "instant" });
+    if (p < 1) requestAnimationFrame(paso);
+  });
+});

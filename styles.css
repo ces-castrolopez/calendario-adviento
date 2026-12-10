@@ -8,7 +8,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* La letra y los espacios (en rem) se achican en pantallas bajas. */
+html { scroll-behavior: smooth; font-size: clamp(12px, 2.1svh, 16px); }
 body {
   font-family: Poppins, system-ui, sans-serif;
   line-height: 1.6;
@@ -17,7 +18,14 @@ body {
   color: var(--tinta);
 }
 
-section, .portada { padding: 3.5rem max(1.5rem, calc((100% - 32rem) / 2)); }
+/* Cada bloque de color ocupa al menos una pantalla completa. */
+section, .portada {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem max(1.5rem, calc((100% - 32rem) / 2));
+}
 .rojo { background: var(--rojo); color: #fff; }
 .verde { background: var(--verde); color: #fff; }
 .crema { background: var(--crema); }
@@ -28,13 +36,7 @@ h2 { font-size: 2rem; margin-bottom: 1.25rem; }
 p + p { margin-top: 1rem; }
 h1, h2, p { text-wrap: balance; }
 
-.portada {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
+.portada { align-items: center; }
 .logo {
   width: 5rem; height: 5rem;
   border-radius: 50%;
@@ -80,8 +82,6 @@ h1, h2, p { text-wrap: balance; }
 .dias .hoy { background: var(--dorado); color: #3a2a05; border-style: solid; animation: latido 1.6s ease-in-out infinite; }
 @keyframes latido { 50% { transform: scale(1.07); } }
 
-.guia { padding-top: 0; }
-
 .linea, .paquete, .pasos { list-style: none; text-align: left; }
 .linea li { display: flex; gap: 1rem; margin-top: 1.5rem; }
 .icono {
@@ -116,8 +116,10 @@ h1, h2, p { text-wrap: balance; }
 
 .foto {
   display: block;
-  width: min(100%, 18rem);
-  height: auto;
+  width: auto;
+  height: min(20rem, 45svh);
+  max-width: 100%;
+  object-fit: cover;
   margin: 2rem auto 0;
   border: 4px solid var(--crema);
   border-radius: 1rem;
@@ -135,6 +137,13 @@ h1, h2, p { text-wrap: balance; }
   margin-bottom: .75rem;
 }
 
+/* Este bloque tiene más texto: va más compacto para caber en una pantalla. */
+.instrucciones { padding-block: 1rem; line-height: 1.4; }
+.instrucciones h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+.instrucciones .separador { margin: .5rem 0; font-size: 1rem; }
+.instrucciones li { padding: .45rem .8rem; margin-top: .45rem; }
+.instrucciones .pasos li::before { flex-basis: 2rem; height: 2rem; font-size: 1.15rem; }
+
 /* Nieve */
 .nieve { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .nieve span {
@@ -151,3 +160,7 @@ h1, h2, p { text-wrap: balance; }
   .nieve { display: none; }
   .dias .hoy { animation: none; }
 }
+
+/* Aparición al hacer scroll (la clase la agrega script.js) */
+.revelar { opacity: 0; translate: 0 1.5rem; transition: opacity .8s ease-out, translate .8s ease-out; }
+.revelar.visible { opacity: 1; translate: 0 0; }
