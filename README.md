@@ -14,4 +14,4 @@ Abrir `index.html` en el navegador.
 3. Usar la URL que entrega GitHub para generar el QR.
 
 ## Cambiar la foto
-Reemplazar `img/calendario.jpeg`.
+Reemplazar `img/calendario2.jpeg`.
